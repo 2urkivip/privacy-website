@@ -45,7 +45,7 @@ A basis tracking code for Matomo looks like this (where `<YourSiteId>` is replac
   _paq.push(['trackPageView']);
   _paq.push(['enableLinkTracking']);
   (function() {
-    var u="//analytics.apache.org/";
+    var u="https://analytics.apache.org/";
     _paq.push(['setTrackerUrl', u+'matomo.php']);
     _paq.push(['setSiteId', '<YourSiteId>']);
     var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
