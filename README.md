@@ -5,24 +5,39 @@ This is the source code for the website at [privacy.apache.org](https://privacy.
 ## Develop this website
 
 To develop content for this website, you need to make sure you have
-Docker installed. Once installed, you can run this command
-to create a docker image:
+Docker installed.
+
+### Using Docker Compose (recommended)
+
+Copy the example environment file and adjust if needed:
+
+```
+cp .env.example .env
+```
+
+Then start the development server:
+
+```
+docker compose up --build
+```
+
+### Using Docker directly
+
+Build the Docker image:
 
 ```
 $> cd <your project folder>
 $> docker build -t apache/privacy_apache_org .
 ```
 
-Whenever you change something in the Dockers dependencies, you have to recreate
+Whenever you change something in the Docker dependencies, you have to recreate
 the docker image.
-
-Afterwards you are able to run the website.
 
 To run the website in serve mode (running a server to quickly check your code)
 you'll have to run this command:
 
 ```
-docker run --rm -p 4000:4000 --mount type=bind,src=$PWD,dst=/root/build --mount type=volume,dst=/root/build/node_modules -it apache/privacy_apache_org serve --watch --incremental
+docker run --rm -p 4000:4000 --mount type=bind,src=$PWD,dst=/root/build -it apache/privacy_apache_org serve --watch --incremental
 ```
 
 Once it runs, you can reach your website at:
@@ -38,5 +53,5 @@ If you find it necessary to connect to your Docker instance while working, you c
 and connect to it with this command:
 
 ```
-docker run --rm -p 4000:4000 --mount type=bind,src=$PWD,dst=/root/build --mount type=volume,dst=/root/build/node_modules -it  --entrypoint "/bin/bash" apache/privacy_apache_org
+docker run --rm -p 4000:4000 --mount type=bind,src=$PWD,dst=/root/build -it --entrypoint "/bin/bash" apache/privacy_apache_org
 ```
